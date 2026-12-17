@@ -56,7 +56,7 @@ namespace ShareX.HelpersLib
 
         public string GetFullPath()
         {
-            return FileHelpers.ExpandFolderVariables(Path);
+            return FileHelpers.ExpandFolderVariables(Path, true);
         }
 
         public string Run(string inputPath)
@@ -94,7 +94,8 @@ namespace ShareX.HelpersLib
                                 outputPath += OutputExtension;
                             }
 
-                            arguments = CodeMenuEntryActions.Parse(Args, inputPath, outputPath);
+                            string expandedArgs = FileHelpers.ExpandFolderVariables(Args, true);
+                            arguments = CodeMenuEntryActions.Parse(expandedArgs, inputPath, outputPath);
                         }
 
                         using (Process process = new Process())
