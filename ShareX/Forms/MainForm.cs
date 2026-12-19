@@ -806,6 +806,8 @@ namespace ShareX
             {
                 tsmiSwitchTaskViewMode.Text = Resources.SwitchToListView;
                 tsmiSwitchTaskViewMode.Image = Resources.application_list;
+                ucTaskThumbnailView.EnsurePanels(TaskManager.Tasks);
+                ucTaskThumbnailView.UpdateAllThumbnails();
                 ucTaskThumbnailView.Visible = true;
                 scMain.Visible = false;
                 ucTaskThumbnailView.Focus();
@@ -2410,7 +2412,6 @@ namespace ShareX
             if (Program.Settings.TaskViewMode == TaskViewMode.ListView)
             {
                 Program.Settings.TaskViewMode = TaskViewMode.ThumbnailView;
-                ucTaskThumbnailView.UpdateAllThumbnails();
             }
             else
             {
